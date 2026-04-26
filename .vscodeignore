@@ -1,0 +1,15 @@
+.vscode/**
+.vscode-test/**
+src/**
+sample/**
+scripts/**
+test/**
+**/*.map
+**/*.ts
+tsconfig.json
+tsconfig.test.json
+vitest.config.ts
+.gitignore
+.github/**
+AGENTS.md
+TASK.md

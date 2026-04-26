@@ -1,0 +1,98 @@
+{
+  "name": "vscode-spring-data-kotlin",
+  "displayName": "Spring Data Kotlin Companion",
+  "description": "JetBrains-style Spring Data + Kotlin experience for VS Code: query-method validation, completion, gutter icons and CodeLens for JPA / Crud / Paging / Reactive repositories.",
+  "version": "0.1.0",
+  "publisher": "r0kuko",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "kotlin",
+    "spring",
+    "spring-data",
+    "jpa",
+    "repository"
+  ],
+  "activationEvents": [
+    "onLanguage:kotlin"
+  ],
+  "main": "./out/extension.js",
+  "icon": "images/icon.png",
+  "contributes": {
+    "configuration": {
+      "title": "Spring Data Kotlin Companion",
+      "properties": {
+        "springDataKotlin.diagnostics.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Validate Spring Data query-method names against entity properties and report problems."
+        },
+        "springDataKotlin.gutterIcons.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show JetBrains-style gutter icons next to repository methods (find / count / delete / save / projection / custom)."
+        },
+        "springDataKotlin.codeLens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a CodeLens above repository interfaces with the resolved entity & ID."
+        },
+        "springDataKotlin.completion.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Suggest derived query method names (findByX, countByXAndY, ...) based on the repository's entity properties."
+        },
+        "springDataKotlin.extraQuerySubjects": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Additional Spring Data query method prefixes to recognize beyond the built-in find/read/get/query/search/stream/exists/count/delete/remove."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "springDataKotlin.refresh",
+        "title": "Spring Data: Re-analyze Workspace",
+        "category": "Spring Data Kotlin"
+      },
+      {
+        "command": "springDataKotlin.toggleGutterIcons",
+        "title": "Spring Data: Toggle Method Gutter Icons",
+        "category": "Spring Data Kotlin"
+      },
+      {
+        "command": "springDataKotlin.gotoEntity",
+        "title": "Spring Data: Go to Repository Entity",
+        "category": "Spring Data Kotlin"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "bun run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "icon": "node scripts/generate_icon.js",
+    "fetch-jpa-icons": "node scripts/fetch_jpa_icons.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.95.0",
+    "sharp": "^0.34.5",
+    "typescript": "^5.4.0",
+    "vitest": "^4.1.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/r0kuko/vscode-spring-data-kotlin"
+  }
+}

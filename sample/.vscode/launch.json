@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "gradle",
+            "name": "Gradle: bootRun",
+            "request": "launch",
+            "command": ":app:bootRun",
+            "projectFolder": "${workspaceFolder}"
+        }
+    ]
+}
